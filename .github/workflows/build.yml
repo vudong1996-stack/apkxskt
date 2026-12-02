@@ -29,6 +29,10 @@ jobs:
 
       - name: Check EAS CLI
         run: eas --version
+              - name: Initialize EAS project
+        run: eas init --account vudong1996 --non-interactive
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
       - name: Build APK
         run: eas build --platform android --profile preview --non-interactive
